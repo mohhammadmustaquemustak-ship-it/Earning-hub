@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Earning Tools Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loader" class="loader-container">
+        <div class="spinner"></div>
+    </div>
+
+    <header class="glass-header">
+        <div class="logo">
+            <i class="fa-solid fa-chart-line"></i> EarningHub
+        </div>
+        <button id="theme-toggle" aria-label="Toggle Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero text-center">
+            <h1 class="fade-in">Track & Grow Your <span class="highlight">Online Income</span> Smartly</h1>
+            <p class="fade-in delay-1">The ultimate toolkit to calculate, generate, and track your daily productivity and earnings.</p>
+        </section>
+
+        <section class="tools-grid container">
+            
+            <div class="glass-card tool-card" id="calc-card">
+                <h2><i class="fa-solid fa-calculator"></i> Earnings Calculator</h2>
+                <div class="form-group">
+                    <label>Income Type</label>
+                    <select id="income-type">
+                        <option value="hourly">Hourly Rate ($)</option>
+                        <option value="daily">Daily Rate ($)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount ($)</label>
+                    <input type="number" id="income-amount" placeholder="e.g. 25" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Hours per day</label>
+                    <input type="number" id="work-hours" placeholder="e.g. 8" min="0" max="24">
+                </div>
+                <button class="btn primary-btn" onclick="calculateEarnings()">Calculate</button>
+                
+                <div class="results" id="calc-results" style="display: none;">
+                    <div class="result-item"><span>Daily:</span> <strong id="res-daily">$0</strong></div>
+                    <div class="result-item"><span>Weekly:</span> <strong id="res-weekly">$0</strong></div>
+                    <div class="result-item"><span>Monthly:</span> <strong id="res-monthly">$0</strong></div>
+                    <div class="result-item"><span>Yearly:</span> <strong id="res-yearly">$0</strong></div>
+                    <button class="btn secondary-btn small-btn mt-1" onclick="copyResults('calc-results')"><i class="fa-regular fa-copy"></i> Copy Results</button>
+                </div>
+            </div>
+
+            <div class="glass-card tool-card">
+                <h2><i class="fa-brands fa-youtube"></i> YouTube Estimator</h2>
+                <div class="form-group">
+                    <label>Total Views</label>
+                    <input type="number" id="yt-views" placeholder="e.g. 100000">
+                </div>
+                <div class="form-group">
+                    <label>Estimated CPM ($)</label>
+                    <input type="number" id="yt-cpm" placeholder="e.g. 5.50">
+                </div>
+                <button class="btn primary-btn" onclick="calculateYouTube()">Estimate</button>
+                <div class="results text-center mt-1" id="yt-results" style="display: none;">
+                    <h3>Estimated Earnings</h3>
+                    <h2 class="highlight" id="yt-total">$0.00</h2>
+                    <button class="btn secondary-btn small-btn mt-1" onclick="copyResults('yt-total')"><i class="fa-regular fa-copy"></i> Copy</button>
+                </div>
+            </div>
+
+            <div class="glass-card tool-card">
+                <h2><i class="fa-solid fa-bullseye"></i> Daily Goal Tracker</h2>
+                <div class="form-group">
+                    <label>Daily Goal ($)</label>
+                    <input type="number" id="goal-amount" placeholder="e.g. 150" oninput="updateGoal()">
+                </div>
+                <div class="form-group">
+                    <label>Current Earned ($)</label>
+                    <input type="number" id="current-earned" placeholder="e.g. 50" oninput="updateGoal()">
+                </div>
+                <div class="progress-container mt-1">
+                    <div class="progress-bar" id="goal-progress"></div>
+                </div>
+                <p class="text-center mt-1"><span id="goal-percentage">0</span>% Completed</p>
+            </div>
+
+            <div class="glass-card tool-card text-center">
+                <h2><i class="fa-solid fa-stopwatch"></i> Productivity Timer</h2>
+                <div class="timer-display" id="timer">25:00</div>
+                <div class="timer-controls">
+                    <button class="btn success-btn" id="start-timer" onclick="startTimer()">Start</button>
+                    <button class="btn danger-btn" id="stop-timer" onclick="stopTimer()" disabled>Stop</button>
+                    <button class="btn secondary-btn" onclick="resetTimer()">Reset</button>
+                </div>
+                <p class="mt-1 small-text">Standard 25-minute Pomodoro</p>
+            </div>
+
+            <div class="glass-card tool-card">
+                <h2><i class="fa-solid fa-lightbulb"></i> Inspire Me</h2>
+                
+                <div class="generator-section">
+                    <button class="btn primary-btn w-100" onclick="generateIdea()">Generate Earning Idea</button>
+                    <p class="generated-text mt-1" id="idea-output">Click to get an idea!</p>
+                </div>
+
+                <hr class="divider">
+
+                <div class="generator-section">
+                    <button class="btn secondary-btn w-100" onclick="generateQuote()">Motivational Quote</button>
+                    <p class="generated-text mt-1 italic" id="quote-output">Need motivation? Click above.</p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="glass-footer text-center">
+        <p>Daily Earning Tools Hub &copy; 2026. Designed for productivity.</p>
+        <p class="small-text mt-1">Disclaimer: Estimations provided by these tools are for informational purposes only and do not guarantee actual income.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
